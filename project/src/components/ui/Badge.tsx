@@ -1,0 +1,44 @@
+import React from 'react';
+import { cn } from '@/utils/helpers';
+
+interface BadgeProps {
+  children: React.ReactNode;
+  variant?: 'default' | 'primary' | 'success' | 'warning' | 'error' | 'info';
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+const badgeVariants = {
+  default: 'bg-secondary-100 text-secondary-700 dark:bg-secondary-700 dark:text-secondary-300',
+  primary: 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300',
+  success: 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300',
+  warning: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/50 dark:text-yellow-300',
+  error: 'bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-300',
+  info: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
+};
+
+const badgeSizes = {
+  sm: 'px-2 py-0.5 text-xs',
+  md: 'px-2.5 py-1 text-xs',
+  lg: 'px-3 py-1.5 text-sm',
+};
+
+export const Badge: React.FC<BadgeProps> = ({
+  children,
+  variant = 'default',
+  size = 'md',
+  className,
+}) => {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center font-medium rounded-full',
+        badgeVariants[variant],
+        badgeSizes[size],
+        className
+      )}
+    >
+      {children}
+    </span>
+  );
+};
